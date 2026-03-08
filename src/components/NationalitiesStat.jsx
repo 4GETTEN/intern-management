@@ -60,33 +60,69 @@ export default function NationalitiesStat({ stagiaires }) {
   };
 
   return (
-    <div>
-      <div className="block-indicator" aria-hidden="true">Nationalities Stat</div>
-      <h2>📊 Statistiques par Nationalité</h2>
-      <div className="form">
+    <div className="space-y-8 fade-in">
+      {/* Header */}
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold text-secondary-900 dark:text-secondary-100 mb-4 slide-up">🌍 Statistiques par Nationalité</h1>
+        <p className="text-lg text-muted-600 dark:text-muted-400">Explorez la répartition des stagiaires par nationalité</p>
+      </div>
+
+      {/* Search and Selection */}
+      <div className="glass-card p-6 space-y-6">
         <div>
-          <label htmlFor="searchInput">Rechercher une nationalité</label>
+          <label htmlFor="searchInput" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Rechercher une nationalité</label>
           <input
             id="searchInput"
             type="text"
             value={searchTerm}
             onChange={handleSearchChange}
-            className="input"
+            className="input-field"
             placeholder="Tapez pour filtrer les nationalités"
           />
         </div>
         <div>
-          <label htmlFor="nationalitySelect">Sélectionner une nationalité</label>
-          <select id="nationalitySelect" value={selectedNationality} onChange={handleNationalityChange} className="select">
+          <label htmlFor="nationalitySelect" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Sélectionner une nationalité</label>
+          <select
+            id="nationalitySelect"
+            value={selectedNationality}
+            onChange={handleNationalityChange}
+            className="input-field appearance-none bg-[url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3e%3cpath stroke=%27%236b7280%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27m6 8 4 4 4-4%27/%3e%3c/svg%3e')] bg-no-repeat bg-right-4 bg-center"
+          >
             <option value="">Choisir une nationalité</option>
             {filteredNationalities.map(nat => (
               <option key={nat} value={nat}>{nat}</option>
             ))}
           </select>
         </div>
-        <div>
-          <label htmlFor="countResult">Nombre de stagiaires</label>
-          <input id="countResult" type="number" value={getCount()} className="input" readOnly />
+        {selectedNationality && (
+          <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Nombre de stagiaires {selectedNationality} :</span>
+              <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{getCount()}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Quick Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="glass-card p-6 text-center">
+          <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">
+            {stagiaires.filter(s => s.nationalite === 'Tunisienne').length}
+          </div>
+          <div className="text-sm text-slate-600 dark:text-slate-400">Tunisienne</div>
+        </div>
+        <div className="glass-card p-6 text-center">
+          <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-2">
+            {stagiaires.filter(s => s.nationalite === 'Française').length}
+          </div>
+          <div className="text-sm text-slate-600 dark:text-slate-400">Française</div>
+        </div>
+        <div className="glass-card p-6 text-center">
+          <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-2">
+            {stagiaires.filter(s => s.nationalite !== 'Tunisienne' && s.nationalite !== 'Française').length}
+          </div>
+          <div className="text-sm text-slate-600 dark:text-slate-400">Autres</div>
         </div>
       </div>
     </div>

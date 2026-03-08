@@ -1,9 +1,19 @@
-# Refactor Login Component Plan
+# Optimization Tasks
 
-## Steps to Complete:
-- [ ] Create InputField sub-component for reusable input fields with validation and accessibility.
-- [ ] Create Button sub-component for consistent button styling.
-- [ ] Refactor Login.jsx: Implement new structure with hooks, validation, accessibility, and modularity.
-- [ ] Update App.css: Add custom styles for fade-in animations, responsive design, and professional appearance.
-- [ ] Test login functionality and responsiveness.
-- [ ] Add comments and ensure clean code structure.
+## Completed
+- [x] Deep scan of codebase - no dead code found
+- [x] Plan approved by user
+
+## In Progress
+- [ ] Remove duplicate JSDoc comments in AddForm.jsx and Stat.jsx
+- [ ] Add useMemo for computed values in App.jsx
+- [ ] Add React.memo to components (List, Dashboard, etc.)
+- [ ] Add useCallback for event handlers in hooks
+- [ ] Remove redundant Tailwind classes
+
+## Testing
+- [x] Run npm run dev
+- [x] Test login as both roles
+- [x] Verify routing, forms, localStorage
+- [x] Check console for warnings/errors
+- [x] Ensure no regressions

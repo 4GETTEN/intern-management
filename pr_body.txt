@@ -1,0 +1,7 @@
+This PR fixes the Vite import analysis error by correcting the import path for the StagiaireMessages component in src/App.jsx.
+
+**Changes:**
+- Updated import from "./pages/stagiaire/StagiaireMessages" to "./StagiaireMessages" to match the actual file location
+
+**Issue Resolved:**
+- Resolves the error: "Failed to resolve import \"./pages/stagiaire/StagiaireMessages\" from \"src/App.jsx\""
